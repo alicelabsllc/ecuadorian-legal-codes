@@ -1,0 +1,59 @@
+{
+  "code": "COIP",
+  "fullName": "Código Orgánico Integral Penal",
+  "country": "Ecuador",
+  "lastUpdated": "2026-03",
+  "source": "Registro Oficial - Asamblea Nacional del Ecuador",
+  "totalArticles": 730,
+  "articles": [
+    {
+      "number": "1",
+      "title": "Finalidad",
+      "book": "Libro Preliminar",
+      "chapter": "Título I - Finalidad",
+      "text": "Este Código tiene como finalidad normar el poder punitivo del Estado, tipificar las infracciones penales, establecer el procedimiento para el juzgamiento de las personas con estricta observancia del debido proceso, promover la rehabilitación social de las personas sentenciadas y la reparación integral de las víctimas."
+    },
+    {
+      "number": "2",
+      "title": "Principios generales",
+      "book": "Libro Preliminar",
+      "chapter": "Título I - Finalidad",
+      "text": "En materia penal se aplican todos los principios que emanan de la Constitución de la República, de los instrumentos internacionales de derechos humanos y los desarrollados en este Código."
+    },
+    {
+      "number": "140",
+      "title": "Asesinato",
+      "book": "Libro Primero - La Infracción Penal",
+      "chapter": "Capítulo Segundo - Delitos contra los derechos de libertad - Sección Primera - Delitos contra la inviolabilidad de la vida",
+      "text": "La persona que mate a otra será sancionada con pena privativa de libertad de veintidós a veintiséis años, si concurre alguna de las siguientes circunstancias: 1. A sabiendas, la persona infractora ha dado muerte a su ascendiente, descendiente, cónyuge, conviviente, hermana o hermano. 2. Colocar a la víctima en situación de indefensión, inferioridad o aprovecharse de esta situación. 3. Por medio de inundación, envenenamiento, incendio o cualquier otro medio se pone en peligro la vida o la salud de otras personas. 4. Buscar con dicho propósito, la noche o el despoblado. 5. Utilizar medio o medios capaces de causar grandes estragos. 6. Aumentar deliberada e inhumanamente el dolor a la víctima. 7. Preparar, facilitar, consumar u ocultar otra infracción. 8. Asegurar los resultados o impunidad de otra infracción. 9. Si la muerte se produce durante concentraciones masivas, tumulto, conmoción popular, evento deportivo o calamidad pública. 10. Perpetrar el acto en contra de una o un dignatario o candidato a elección popular, elementos de las Fuerzas Armadas o la Policía Nacional, fiscal, juez o miembro de la Función Judicial por asuntos relacionados con sus funciones o testigo protegido."
+    },
+    {
+      "number": "141",
+      "title": "Femicidio",
+      "book": "Libro Primero - La Infracción Penal",
+      "chapter": "Capítulo Segundo - Delitos contra los derechos de libertad - Sección Primera - Delitos contra la inviolabilidad de la vida",
+      "text": "La persona que, como resultado de relaciones de poder manifestadas en cualquier tipo de violencia, dé muerte a una mujer por el hecho de serlo o por su condición de género, será sancionada con pena privativa de libertad de veintidós a veintiséis años."
+    },
+    {
+      "number": "144",
+      "title": "Homicidio",
+      "book": "Libro Primero - La Infracción Penal",
+      "chapter": "Capítulo Segundo - Delitos contra los derechos de libertad - Sección Primera - Delitos contra la inviolabilidad de la vida",
+      "text": "La persona que mate a otra será sancionada con pena privativa de libertad de diez a trece años."
+    },
+    {
+      "number": "178",
+      "title": "Violación a la intimidad",
+      "book": "Libro Primero - La Infracción Penal",
+      "chapter": "Capítulo Tercero - Delitos contra los derechos del buen vivir",
+      "text": "La persona que, sin contar con el consentimiento o la autorización legal, acceda, intercepte, examine, retenga, grabe, reproduzca, difunda o publique datos personales, mensajes de datos, voz, audio y vídeo, objetos postales, información contenida en soportes informáticos, comunicaciones privadas o reservadas de otra persona por cualquier medio, será sancionada con pena privativa de libertad de uno a tres años."
+    },
+    {
+      "number": "229",
+      "title": "Revelación ilegal de base de datos",
+      "book": "Libro Primero - La Infracción Penal",
+      "chapter": "Capítulo Tercero - Delitos contra los derechos del buen vivir - Sección Tercera - Delitos contra la seguridad de los activos de los sistemas de información y comunicación",
+      "text": "La persona que, en provecho propio o de un tercero, revele información registrada, contenida en ficheros, archivos, bases de datos o medios semejantes, a través o dirigidas a un sistema electrónico, informático, telemático o de telecomunicaciones; materializando voluntaria e intencionalmente la violación del secreto, la intimidad y la privacidad de las personas, será sancionada con pena privativa de libertad de uno a tres años."
+    }
+  ]
+}
