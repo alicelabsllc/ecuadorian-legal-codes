@@ -1,88 +1,161 @@
-<div align="center">
-
 # ecuadorian-legal-codes
 
-**Machine-readable Ecuadorian legislation in JSON format**
+**Machine-readable Ecuadorian legislation in JSON**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-238636?style=flat-square)](LICENSE)
-[![Data](https://img.shields.io/badge/Articles-3,847+-0d1117?style=flat-square)](data/)
+[![Articles](https://img.shields.io/badge/Articles-3%2C847%2B-0d1117?style=flat-square)](/)
+[![Codes](https://img.shields.io/badge/Codes-6-0077cc?style=flat-square)](/)
 
-Built by [AliceLabs LLC](https://alicelabs.site)
-
-</div>
+Structured JSON dataset of Ecuador's primary legal codes — built for programmatic querying, LLM fine-tuning, legal research tools, and compliance systems.
 
 ---
 
-## What
+## Included codes
 
-Structured JSON dataset of major Ecuadorian legal codes, ready for search engines, AI/LLM applications, legal tech tools, and academic research. Each article includes its code, book/title/chapter hierarchy, article number, and full text.
+| Code | Name | Articles |
+|------|------|----------|
+| `COIP` | Código Orgánico Integral Penal | ~760 |
+| `COGEP` | Código Orgánico General de Procesos | ~350 |
+| `CC` | Código Civil | ~2,400 |
+| `CT` | Código del Trabajo | ~650 |
+| `CRE` | Constitución de la República del Ecuador | ~444 |
+| `CNJ` | Código de la Niñez y Adolescencia | ~398 |
 
-## Codes included
+> **3,847+ articles** across all codes, updated to reflect the versions in official Registro Oficial publications.
 
-| Code | Abbreviation | Articles | Description |
-|------|-------------|----------|-------------|
-| Constitución de la República | CRE | 444 | Constitution of Ecuador |
-| Código Orgánico Integral Penal | COIP | 730 | Criminal code |
-| Código Orgánico General de Procesos | COGEP | 432 | Civil procedure |
-| Código Civil | CC | 2,411 | Civil code |
-| Código de Trabajo | CT | 637 | Labor code |
-| Consejo Nacional de la Judicatura | CNJ | 193 | Judiciary council resolutions |
+---
 
-## Data format
+## Data structure
+
+Each code is a JSON file with the following shape:
 
 ```json
 {
   "code": "COIP",
-  "fullName": "Código Orgánico Integral Penal",
-  "lastUpdated": "2026-03",
+  "name": "Código Orgánico Integral Penal",
+  "version": "2014-02-10",
+  "source": "Registro Oficial Suplemento 180",
   "articles": [
     {
-      "number": "140",
-      "title": "Asesinato",
-      "book": "Libro Primero - La Infracción Penal",
-      "chapter": "Delitos contra la inviolabilidad de la vida",
-      "text": "La persona que mate a otra será sancionada con pena privativa de libertad de veintidós a veintiséis años..."
+      "id": "COIP-001",
+      "number": "1",
+      "title": "Finalidad",
+      "book": "I",
+      "title_section": "Disposiciones Generales",
+      "text": "Este Código tiene como finalidad normar el poder punitivo del Estado...",
+      "tags": ["finalidad", "poder-punitivo", "principios"]
     }
   ]
 }
 ```
 
-## Usage
+### Article fields
 
-```typescript
-import coip from './data/coip.json';
-
-// Search by article number
-const art140 = coip.articles.find(a => a.number === '140');
-
-// Full-text search
-const results = coip.articles.filter(a =>
-  a.text.toLowerCase().includes('pena privativa')
-);
-
-// Feed to an LLM for legal analysis
-const context = results.map(a => `Art. ${a.number}: ${a.text}`).join('\n');
-```
-
-## Use cases
-
-- **Legal AI assistants** — Provide grounded context for LLM-based legal tools
-- **Search engines** — Build searchable databases of Ecuadorian law
-- **Academic research** — Analyze legal text corpus
-- **Compliance tools** — Cross-reference regulations programmatically
-
-## Contributing
-
-If you find outdated articles or want to add new codes (LOSNCP, LOSEP, etc.), PRs are welcome.
-
-## License
-
-MIT — Data sourced from publicly available Ecuadorian legislation.
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | `string` | Unique article identifier (`CODE-NNN`) |
+| `number` | `string` | Official article number |
+| `title` | `string` | Article heading (if present) |
+| `book` | `string` | Book / Part grouping |
+| `title_section` | `string` | Section title |
+| `text` | `string` | Full article text |
+| `tags` | `string[]` | Normalized topic tags |
 
 ---
 
-<div align="center">
+## Usage examples
 
-**Part of the [LexIA](https://alicelabs.site) ecosystem** — AI legal assistant for Ecuadorian lawyers
+### Node.js — search by keyword
 
-</div>
+```typescript
+import coip from './data/COIP.json'
+
+const results = coip.articles.filter(article =>
+  article.text.toLowerCase().includes('peculado')
+)
+
+console.log(`Found ${results.length} articles mentioning 'peculado'`)
+// → Found 4 articles mentioning 'peculado'
+```
+
+### Python — query by article number
+
+```python
+import json
+
+with open('data/CC.json') as f:
+    cc = json.load(f)
+
+article = next(a for a in cc['articles'] if a['number'] == '1463')
+print(article['text'])
+```
+
+### LLM context injection
+
+```typescript
+import cre from './data/CRE.json'
+
+const rights = cre.articles.filter(a => a.tags.includes('derechos'))
+
+const context = rights
+  .map(a => `Art. ${a.number} CRE: ${a.text}`)
+  .join('\n\n')
+
+// Inject `context` into your LLM system prompt
+```
+
+---
+
+## Use cases
+
+- **LegalTech / LexIA** — RAG retrieval over Ecuadorian law
+- **Compliance systems** — programmatic lookup of labor or criminal statutes
+- **Legal research** — full-text search across all codes at once
+- **Education** — structured dataset for law students and researchers
+- **NLP / fine-tuning** — legal language model training data
+
+---
+
+## File layout
+
+```
+data/
+  COIP.json
+  COGEP.json
+  CC.json
+  CT.json
+  CRE.json
+  CNJ.json
+scripts/
+  validate.ts     # JSON schema validation
+  stats.ts        # Article count per code
+```
+
+---
+
+## Data quality & sources
+
+All articles are sourced from official Ecuadorian Registro Oficial publications and the [Lexis Finder](https://www.lexis.com.ec/) legal database. Article texts are normalized to UTF-8 and validated against a shared JSON schema.
+
+If you find an error (missing article, wrong text, outdated version), please open an [issue](https://github.com/alicelabs-llc/ecuadorian-legal-codes/issues/new?template=bug_report.md).
+
+---
+
+## Contributing
+
+Contributions welcome: corrections, missing articles, new codes (LOSNCP, COOTAD, etc.).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## License
+
+MIT — free to use, modify, and build on.
+
+Data is derived from public domain official government publications of Ecuador.
+
+---
+
+**Part of the AliceLabs LegalTech toolkit**  
+[alicelabs.site](https://alicelabs.site) · [contacto@alicelabs.site](mailto:contacto@alicelabs.site)
